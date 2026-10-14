@@ -61,7 +61,7 @@ services:
       dockerfile: apps/api/Dockerfile
     restart: unless-stopped
     env_file:
-      - ../apps/api/.env
+      - /etc/danaco/secrets/danaco-aio/environment.env
     environment:
       NODE_ENV: production
       PORT: "8091"

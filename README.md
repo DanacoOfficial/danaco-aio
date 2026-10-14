@@ -70,7 +70,7 @@ Wymagania: Node ≥ 22, pnpm 9.15.9, Docker (compose v2).
 pnpm install
 
 # 2) Usługi (Postgres :5433, Redis :6380, MinIO :9000/:9001)
-./scripts/dev-up.sh
+./tools/aio/dev-up.sh
 
 # 3) Konfiguracja backendu
 cp apps/api/.env.example apps/api/.env
@@ -107,7 +107,7 @@ Docker compose dostarcza wyłącznie **infrastrukturę dev** (postgres/redis/min
 
 ```bash
 # Sekrety w /etc/danaco/danaco-aio/srodowisko.env (spis: /etc/danaco/key-indeks.md)
-./scripts/staging-deploy.sh      # backup bazy -> build -> migrate deploy -> restart systemd -> health
+./tools/aio/staging-deploy.sh      # backup bazy -> build -> migrate deploy -> restart systemd -> health
 ```
 
 Skrypt: robi `pg_dump` (sieć bezpieczeństwa), buduje contracts+api+web, uruchamia
@@ -118,10 +118,10 @@ Przy nieudanym health checku drukuje logi i instrukcję rollbacku (kod + odtworz
 Usługa systemd: `/etc/systemd/system/danaco-aio.service` (+ `danaco-aio.service.d/`)
 (`WorkingDirectory=/danaco-server/danaco-projects/danaco-aio/environments/production/app/apps/api`,
 `EnvironmentFile=/etc/danaco/danaco-aio/srodowisko.env`). Kontenery postgres/redis/minio:
-`infra/docker-compose.yml` + `../config/docker-compose.override.yml` (wolumeny w `../data/`).
+`deploy/aio/docker-compose.yml` + `../config/docker-compose.override.yml` (wolumeny w `../data/`).
 Tor kontenerowy (opcjonalny): `docker compose --profile container up -d`.
 
-Kopia bazy: `danaco-aio-kopia.timer` (codziennie 02:30 UTC) uruchamia `scripts/kopia-bazy.sh` — `pg_dump -Fc` do
+Kopia bazy: `danaco-aio-kopia.timer` (codziennie 02:30 UTC) uruchamia `tools/aio/kopia-bazy.sh` — `pg_dump -Fc` do
 `../data/kopie/danaco_aio-<dzień tygodnia>.dump` (rotacja 7 dni, nadpisywanie, kopia na tym samym dysku).
 
 Brzeg (Caddy): `/etc/caddy/witryny/danaco-system.caddy` — `admin.` i `login.danaco-group.pl`

@@ -1,0 +1,10 @@
+#!/bin/bash
+# deploy/steps/smoke KATALOG_WYDANIA — kontrola staging danaco-aio (S-3 B): artefakty budowy obecne, node ładuje
+# moduł główny API bez startu serwera (require.resolve zależności), compose poprawny.
+set -euo pipefail
+W=$1
+[ -s "$W/apps/api/dist/main.js" ] && [ -s "$W/apps/web/dist/index.html" ] || { echo "smoke danaco-aio: brak apps/api/dist/main.js albo apps/web/dist/index.html" >&2; exit 1; }
+NODE=/danaco-server/danaco-services/runtimes/node-22/app/bin/node
+( cd "$W/apps/api" && "$NODE" -e "for (const m of ['@nestjs/core','@prisma/client','ioredis','bullmq']) require.resolve(m); console.log('smoke danaco-aio: zależności API rozwiązywalne')" )
+docker compose -f "$W/deploy/aio/docker-compose.yml" -f "$W/deploy/aio/docker-compose.override.yml" config --quiet
+echo "smoke danaco-aio: compose poprawny"

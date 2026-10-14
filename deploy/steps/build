@@ -1,0 +1,9 @@
+#!/bin/bash
+# deploy/steps/build ŹRÓDŁO WYJŚCIE — wydanie danaco-aio: pnpm install z zamkniętej blokady, prisma generate i budowa
+# wszystkich pakietów na danaco-nexus (pnpm tylko tam); do wydania wraca cały zbudowany obszar roboczy (apps/*/dist,
+# node_modules z magazynem pnpm), tools/ i deploy/.
+set -euo pipefail
+ZRODLO=$1 WYJSCIE=$2
+"$ZRODLO/deploy/steps/na-nexusie" "$ZRODLO" "$WYJSCIE" \
+	'pnpm install --frozen-lockfile && pnpm --filter @danaco-aio/api prisma:generate && pnpm -r build'
+printf '%s\n' "${DANACO_RELEASE:?}" >"$WYJSCIE/VERSION"
