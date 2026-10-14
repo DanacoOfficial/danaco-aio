@@ -1,0 +1,386 @@
+// Danaco AiO — schemat bazy (PostgreSQL). Multi-tenant: każdy rekord domenowy ma tenantId.
+// Izolacja: docelowo Row-Level Security (RLS) + scoping w warstwie serwisów (TenantContext).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Tenant {
+  id        String   @id @default(uuid())
+  name      String
+  slug      String   @unique
+  plan      String   @default("trial")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users         User[]
+  emailAccounts EmailAccount[]
+  plugins       InstalledPlugin[]
+  conversations Conversation[]
+  // P0.5 (R8): FK tenantId na tabelach bez ścieżki kaskady — usunięcie tenanta kasuje też te rekordy (RODO).
+  scheduledMessages  ScheduledMessage[]
+  calendars          Calendar[]
+  contacts           Contact[]
+  taskLists          TaskList[]
+  channelAccounts    ChannelAccount[]
+  pluginKv           PluginKv[]
+  notifications      Notification[]
+  aiAudit            AiAudit[]
+  webauthnChallenges WebauthnChallenge[]
+
+  @@map("tenants")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  tenantId     String
+  email        String   @unique // globalnie unikalny: login po samym email jest deterministyczny (R2)
+  displayName  String   @default("")
+  role         String   @default("member")
+  passwordHash String?
+  pinHash      String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  tenant      Tenant                @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  sessions    Session[]
+  credentials WebauthnCredential[]
+  prefs       Pref?
+
+  @@index([tenantId])
+  @@map("users")
+}
+
+model Session {
+  id        String   @id
+  userId    String
+  tenantId  String
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  userAgent String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model WebauthnCredential {
+  id         String   @id
+  userId     String
+  tenantId   String
+  publicKey  Bytes
+  counter    Int      @default(0)
+  transports String?
+  deviceName String?
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("webauthn_credentials")
+}
+
+model WebauthnChallenge {
+  id        String   @id
+  userId    String?
+  tenantId  String?
+  challenge String
+  kind      String
+  expiresAt DateTime
+
+  tenant Tenant? @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+  @@map("webauthn_challenges")
+}
+
+model EmailAccount {
+  id          String   @id @default(uuid())
+  tenantId    String
+  userId      String
+  label       String   @default("")
+  email       String
+  fromName    String   @default("")
+  replyTo     String   @default("")
+  imapHost    String
+  imapPort    Int
+  imapSecure  Boolean  @default(true)
+  smtpHost    String
+  smtpPort    Int
+  smtpSecure  Boolean  @default(false)
+  smtpStarttls Boolean @default(true)
+  username    String
+  secretEnc   String
+  color       String   @default("#1A4D2E")
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([userId])
+  @@map("email_accounts")
+}
+
+model Conversation {
+  id              String   @id @default(uuid())
+  tenantId        String
+  channel         String
+  externalThreadId String?
+  subject         String?
+  lastMessageAt   DateTime @default(now())
+  unread          Int      @default(0)
+  createdAt       DateTime @default(now())
+
+  tenant   Tenant            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  messages UnifiedMessage[]
+
+  @@index([tenantId, channel])
+  @@map("conversations")
+}
+
+model UnifiedMessage {
+  id             String   @id @default(uuid())
+  tenantId       String
+  conversationId String
+  channel        String
+  direction      String
+  fromJson       Json
+  toJson         Json
+  subject        String?
+  bodyText       String?
+  bodyHtml       String?
+  attachmentsJson Json?
+  externalId     String?
+  status         String   @default("delivered")
+  sentAt         DateTime @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([conversationId])
+  @@map("messages_unified")
+}
+
+model ScheduledMessage {
+  id        String   @id @default(uuid())
+  tenantId  String
+  userId    String
+  accountId String
+  payload   Json
+  sendAt    DateTime
+  status    String   @default("pending")
+  attempts  Int      @default(0)
+  createdAt DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([status, sendAt])
+  @@map("scheduled_messages")
+}
+
+model InstalledPlugin {
+  id          String   @id @default(uuid())
+  tenantId    String
+  pluginId    String
+  manifestJson Json
+  state       String   @default("installed")
+  grantedJson Json
+  installedAt DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, pluginId])
+  @@map("installed_plugins")
+}
+
+model Pref {
+  userId String @id
+  tenantId String
+  data   Json   @default("{}")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("prefs")
+}
+
+// ════════ FAZA C — PRACA (kalendarz / kontakty / zadania) ════════
+
+model Calendar {
+  id        String   @id @default(uuid())
+  tenantId  String
+  userId    String
+  name      String   @default("Kalendarz")
+  color     String   @default("#1A4D2E")
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  events CalendarEvent[]
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([userId])
+  @@map("calendars")
+}
+
+model CalendarEvent {
+  id          String   @id @default(uuid())
+  tenantId    String
+  calendarId  String
+  userId      String
+  title       String
+  description String?
+  location    String?
+  startAt     DateTime
+  endAt       DateTime
+  allDay      Boolean  @default(false)
+  rrule       String?
+  color       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  calendar Calendar @relation(fields: [calendarId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, startAt])
+  @@index([calendarId])
+  @@map("calendar_events")
+}
+
+model Contact {
+  id          String   @id @default(uuid())
+  tenantId    String
+  ownerId     String
+  displayName String
+  firstName   String?
+  lastName    String?
+  org         String?
+  title       String?
+  emails      Json     @default("[]")
+  phones      Json     @default("[]")
+  tags        Json     @default("[]")
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([tenantId, displayName])
+  @@map("contacts")
+}
+
+model TaskList {
+  id        String   @id @default(uuid())
+  tenantId  String
+  userId    String
+  name      String   @default("Zadania")
+  color     String   @default("#B5A17C")
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  tasks  Task[]
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@map("task_lists")
+}
+
+model Task {
+  id        String    @id @default(uuid())
+  tenantId  String
+  listId    String
+  userId    String
+  title     String
+  notes     String?
+  status    String    @default("todo") // todo | doing | done
+  priority  String    @default("normal") // low | normal | high
+  dueAt     DateTime?
+  doneAt    DateTime?
+  sortOrder Int       @default(0)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  list TaskList @relation(fields: [listId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, status])
+  @@index([listId])
+  @@map("tasks")
+}
+
+// ════════ FAZA B — KOMUNIKATORY (konektory poza e-mail) ════════
+
+model ChannelAccount {
+  id        String   @id @default(uuid())
+  tenantId  String
+  userId    String
+  type      String   // whatsapp | messenger | sms
+  label     String   @default("")
+  config    Json     @default("{}") // np. phoneNumberId, pageId, wabaId
+  tokenEnc  String   // sekret (token) szyfrowany AES-256-GCM (aad=tenantId)
+  status    String   @default("disconnected")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, type])
+  @@map("channel_accounts")
+}
+
+// ════════ FAZA D — PLATFORMA (wtyczki / powiadomienia / audyt AI) ════════
+
+model PluginKv {
+  id        String   @id @default(uuid())
+  tenantId  String
+  pluginId  String
+  key       String
+  value     Json
+  updatedAt DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, pluginId, key])
+  @@index([tenantId, pluginId])
+  @@map("plugin_kv")
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  tenantId  String
+  userId    String
+  type      String   @default("info")
+  title     String
+  body      String?
+  data      Json     @default("{}")
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, userId, read])
+  @@map("notifications")
+}
+
+model AiAudit {
+  id        String   @id @default(uuid())
+  tenantId  String
+  userId    String
+  action    String   // summarize | draft | triage | translate
+  model     String?
+  tokensIn  Int      @default(0)
+  tokensOut Int      @default(0)
+  createdAt DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, createdAt])
+  @@map("ai_audit")
+}

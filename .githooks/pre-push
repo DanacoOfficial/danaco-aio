@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Danaco AiO — hook pre-push: nie pozwól wypchnąć kodu, który nie przechodzi bramki jakości.
+# Aktywacja (jednorazowo): git config core.hooksPath .githooks
+set -euo pipefail
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+exec "${REPO_ROOT}/scripts/verify.sh"

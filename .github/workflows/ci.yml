@@ -1,0 +1,99 @@
+# Danaco AiO — CI (build + typecheck + test) dla monorepo pnpm.
+# Strefy: contracts -> api + web. Testy backendu wymagają Postgres + Redis (BullMQ, Prisma).
+name: CI
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master, develop]
+  workflow_dispatch:
+
+# Anuluj starsze przebiegi tej samej gałęzi/PR (oszczędność runnerów).
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build, typecheck, test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    # Usługi towarzyszące — wewnątrz sieci runnera dostępne na standardowych portach.
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: aio
+          POSTGRES_PASSWORD: aio
+          POSTGRES_DB: danaco_aio_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U aio -d danaco_aio_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+
+    env:
+      # Konfiguracja dla testów integracyjnych (Prisma + BullMQ).
+      DATABASE_URL: postgresql://aio:aio@127.0.0.1:5432/danaco_aio_test?schema=public
+      REDIS_URL: redis://127.0.0.1:6379
+      NODE_ENV: test
+      # Sekrety testowe (NIE produkcyjne) — config.service wymaga 64-hex dla ENC_KEY.
+      SESSION_SECRET: 0000000000000000000000000000000000000000000000000000000000000000
+      ENC_KEY: 1111111111111111111111111111111111111111111111111111111111111111
+      RP_ID: localhost
+      APP_ORIGIN: http://localhost:5174
+      APP_HOSTS: localhost
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Instalacja zależności
+        run: pnpm install --frozen-lockfile
+
+      - name: Prisma generate
+        run: pnpm --filter @danaco-aio/api prisma:generate
+
+      # Migracje istnieją w repo -> deterministyczny migrate deploy (ten sam tor co staging).
+      - name: Migracje (migrate deploy)
+        run: pnpm --filter @danaco-aio/api exec prisma migrate deploy
+
+      - name: Build contracts
+        run: pnpm --filter @danaco-aio/contracts build
+
+      - name: Build api
+        run: pnpm --filter @danaco-aio/api build
+
+      - name: Build web
+        run: pnpm --filter @danaco-aio/web build
+
+      - name: Typecheck (wszystkie pakiety)
+        run: pnpm -r typecheck
+
+      - name: Testy (vitest)
+        run: pnpm -r test

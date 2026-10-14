@@ -1,0 +1,377 @@
+/* ============================================================
+   Moduł Kontakty / CRM Danaco AiO — style lokalne (prefiks .ct-).
+   Marka: zieleń var(--brand-green), złoto var(--brand-gold).
+   Reużywa tokenów globalnych ze styles.css (kolory, radius, cień, .btn, .field).
+   ============================================================ */
+
+.ct-root {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  height: 100%;
+  min-height: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* ----- kolumna 1: lista + wyszukiwanie ----- */
+.ct-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+}
+.ct-list__toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.ct-search {
+  flex: 1;
+  min-width: 140px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+}
+.ct-search:focus-visible {
+  border-color: var(--brand-green);
+}
+.ct-list__count {
+  font-size: 12px;
+  color: var(--fg-muted);
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* pasek aktywnych filtrów / tagów */
+.ct-tagbar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.ct-tag-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  border-radius: var(--radius-pill);
+  padding: 3px 10px;
+  font-size: 12px;
+  font: inherit;
+  cursor: pointer;
+  line-height: 1.6;
+}
+.ct-tag-chip:hover {
+  border-color: var(--brand-gold);
+}
+.ct-tag-chip[aria-pressed='true'] {
+  background: var(--brand-green);
+  color: var(--accent-fg, #fff);
+  border-color: var(--brand-green);
+  font-weight: 600;
+}
+
+.ct-items {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ct-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-left: 3px solid transparent;
+  background: var(--surface);
+  color: var(--fg);
+  padding: 10px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+.ct-item:hover {
+  background: var(--surface-2);
+}
+.ct-item:focus-visible {
+  outline: 2px solid var(--brand-green);
+  outline-offset: -2px;
+}
+.ct-item[aria-current='true'] {
+  background: var(--surface-2);
+  border-left-color: var(--brand-gold);
+}
+.ct-avatar {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-green);
+  color: var(--accent-fg, #fff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+.ct-item__main {
+  min-width: 0;
+  flex: 1;
+}
+.ct-item__name {
+  display: block;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ct-item__sub {
+  display: block;
+  font-size: 13px;
+  color: var(--fg-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ----- kolumna 2: karta kontaktu ----- */
+.ct-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--surface);
+  overflow-y: auto;
+}
+.ct-card__empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg-muted);
+  padding: 24px;
+  text-align: center;
+}
+.ct-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.ct-card__avatar {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-green);
+  color: var(--accent-fg, #fff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 24px;
+  text-transform: uppercase;
+}
+.ct-card__title {
+  margin: 0;
+  color: var(--brand-green);
+  font-size: 22px;
+}
+@media (prefers-color-scheme: dark) {
+  .ct-card__title {
+    color: var(--brand-gold);
+  }
+}
+.ct-card__org {
+  margin: 4px 0 0;
+  color: var(--fg-muted);
+  font-size: 14px;
+}
+.ct-card__actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.ct-card__body {
+  padding: 20px;
+}
+.ct-section {
+  margin-bottom: 22px;
+}
+.ct-section__title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fg-muted);
+  margin: 0 0 8px;
+}
+.ct-field-row {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  padding: 4px 0;
+}
+.ct-field-row__label {
+  width: 90px;
+  flex: none;
+  font-size: 13px;
+  color: var(--fg-muted);
+}
+.ct-field-row__value {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+.ct-field-row__value a {
+  color: var(--brand-green);
+}
+@media (prefers-color-scheme: dark) {
+  .ct-field-row__value a {
+    color: var(--brand-gold);
+  }
+}
+.ct-notes {
+  white-space: pre-wrap;
+  margin: 0;
+  font-family: inherit;
+  line-height: 1.5;
+}
+.ct-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ct-tag {
+  display: inline-block;
+  border-radius: var(--radius-pill);
+  padding: 2px 10px;
+  font-size: 12px;
+  background: var(--brand-gold);
+  color: var(--brand-green-deep);
+  font-weight: 600;
+}
+
+/* ----- stany ----- */
+.ct-status {
+  padding: 24px;
+  text-align: center;
+  color: var(--fg-muted);
+}
+.ct-status--error {
+  color: var(--danger);
+}
+
+/* ----- formularz (modal edycji) ----- */
+.ct-form-modal {
+  max-width: 620px;
+}
+.ct-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+.ct-form-grid .ct-field--full {
+  grid-column: 1 / -1;
+}
+.ct-input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+}
+.ct-input:focus-visible {
+  border-color: var(--brand-green);
+}
+textarea.ct-input {
+  min-height: 90px;
+  resize: vertical;
+}
+.ct-multi {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ct-multi__row {
+  display: flex;
+  gap: 6px;
+}
+.ct-multi__row .ct-input {
+  flex: 1;
+}
+.ct-iconbtn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  border-radius: var(--radius-sm);
+  padding: 0 12px;
+  font: inherit;
+  cursor: pointer;
+  line-height: 1;
+}
+.ct-iconbtn:hover {
+  border-color: var(--brand-gold);
+}
+.ct-iconbtn:focus-visible {
+  outline: 2px solid var(--brand-green);
+  outline-offset: 1px;
+}
+
+/* ----- toast ----- */
+.ct-toast {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 60;
+  background: var(--brand-green);
+  color: var(--accent-fg, #fff);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  max-width: 360px;
+}
+
+/* Przycisk powrotu do listy widoczny tylko w układzie wąskim. */
+.ct-back {
+  display: none;
+}
+
+/* układ wąski: chowamy kartę / listę poza ekran przy bardzo wąskim widoku */
+@media (max-width: 900px) {
+  .ct-root {
+    grid-template-columns: 1fr;
+  }
+  .ct-card {
+    display: none;
+  }
+  .ct-root--reading .ct-list {
+    display: none;
+  }
+  .ct-root--reading .ct-card {
+    display: flex;
+  }
+  .ct-back {
+    display: inline-flex;
+  }
+}

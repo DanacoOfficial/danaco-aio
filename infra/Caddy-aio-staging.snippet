@@ -1,0 +1,63 @@
+# Danaco AiO — staging vhost dla Caddy.
+# Wklej do /etc/caddy/Caddyfile (lub import). Reverse proxy do kontenera api (127.0.0.1:8091).
+# Audyt: CSP WŁĄCZONE (backend uruchamia helmet z contentSecurityPolicy:false — politykę CSP
+# wymusza tu warstwa brzegowa, by mieć jedno źródło prawdy dla nagłówków).
+#
+# Marka Danaco: zieleń #1A4D2E / #0C1F14, złoto #B5A17C.
+
+os.danaco-core.pl {
+	encode zstd gzip
+
+	# --- Nagłówki bezpieczeństwa ---
+	header {
+		# HSTS (2 lata, subdomeny, preload). Włącz dopiero po potwierdzeniu HTTPS na całej domenie.
+		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+
+		# Anty-clickjacking / sniffing / wyciek referer.
+		X-Frame-Options "DENY"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+
+		# Ograniczenie API przeglądarki (brak kamery/mikrofonu/geolokalizacji).
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+		# Cross-origin isolation (SPA + API z tego samego origin).
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
+
+		# CSP — restrykcyjna. WebAuthn działa na same-origin; connect-src zawiera self.
+		# Jeśli front używa inline-styli z bundlera, rozważ 'unsafe-inline' tylko dla style-src
+		# lub (lepiej) nonce. Skrypty bez inline.
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests"
+
+		# Nie ujawniaj serwera origin.
+		-Server
+		-X-Powered-By
+	}
+
+	# Limit rozmiaru żądania (ochrona przed nadmiarowym ładunkiem; załączniki obsługuje API/S3).
+	request_body {
+		max_size 30MB
+	}
+
+	# Reverse proxy do API. /health i /api/* obsługuje ten sam backend.
+	reverse_proxy 127.0.0.1:8091 {
+		header_up X-Forwarded-Proto {scheme}
+		header_up X-Forwarded-Host {host}
+		header_up X-Real-IP {remote_host}
+
+		# Health staging używany przez staging-deploy.sh (GET /health).
+		health_uri /health
+		health_interval 15s
+		health_timeout 5s
+	}
+
+	# Logi staging (rotacja). Dostosuj ścieżkę do hosta.
+	log {
+		output file /var/log/caddy/aio-staging.log {
+			roll_size 50MB
+			roll_keep 10
+		}
+		format json
+	}
+}
