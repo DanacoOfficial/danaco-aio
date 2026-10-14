@@ -1,4 +1,4 @@
-# repositories/danaco-aio/packages — pakiety wspólne
+# danaco-aio/repository/packages — pakiety wspólne
 
 ## Cel
 Katalog `packages/` monorepo `danaco-aio`: pakiety wspólne (`packages/<język>/<pakiet>`) używane przez aplikacje i usługi.

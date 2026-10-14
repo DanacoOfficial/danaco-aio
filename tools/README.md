@@ -1,4 +1,4 @@
-# repositories/danaco-aio/tools — narzędzia pracy z projektem
+# danaco-aio/repository/tools — narzędzia pracy z projektem
 
 ## Cel
 Katalog `tools/` monorepo `danaco-aio`: narzędzia pracy z projektem (skrypty administracyjne, budowy, kopii, kontroli), nie są częścią wydania usług.

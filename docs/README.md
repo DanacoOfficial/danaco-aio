@@ -1,4 +1,4 @@
-# repositories/danaco-aio/docs — dokumentacja projektu w repozytorium
+# danaco-aio/repository/docs — dokumentacja projektu w repozytorium
 
 ## Cel
 Katalog `docs/` monorepo `danaco-aio`: dokumentacja projektu w repozytorium (architektura, decyzje, eksploatacja).

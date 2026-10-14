@@ -1,4 +1,4 @@
-# repositories/danaco-aio/apps — aplikacje projektu
+# danaco-aio/repository/apps — aplikacje projektu
 
 ## Cel
 Katalog `apps/` monorepo `danaco-aio`: aplikacje projektu (`apps/<produkt>/<aplikacja>`).
