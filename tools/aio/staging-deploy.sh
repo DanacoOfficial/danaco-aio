@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Danaco AiO — REALNY deploy na staging (systemd, NIE docker).
 #
-# Tor produkcyjny tej instancji (danaco-server, od przeprowadzki 10.2026): usługa
+# Tor produkcyjny tej instancji (danaco-kvm-gra2): usługa
 # systemd `danaco-aio.service` uruchamia `node dist/main.js` z apps/api; środowisko
-# (sekrety) w /etc/danaco/secrets/danaco-aio/srodowisko.env (dawniej apps/api/.env). API serwuje też
-# SPA z apps/web/dist. Docker compose (infra/docker-compose.yml) dostarcza WYŁĄCZNIE
+# (sekrety) w /etc/danaco/secrets/danaco-aio/srodowisko.env. API serwuje też
+# SPA z apps/web/dist. Docker compose (deploy/aio/docker-compose.yml) dostarcza WYŁĄCZNIE
 # infrastrukturę dev (postgres/redis/minio) — usługa `api` w compose jest pod profilem
 # "container" i normalnie się nie podnosi (kolidowałaby na :8091).
 #
@@ -12,7 +12,7 @@
 #        restart systemd -> health check. Idempotentny; przy błędzie podpowiada rollback.
 set -euo pipefail
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "${REPO_ROOT}"
 
 SERVICE="${SERVICE:-danaco-aio.service}"

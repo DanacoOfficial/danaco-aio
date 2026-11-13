@@ -1,10 +1,10 @@
 volumes:
   aio_pg:
     driver: local
-    driver_opts: {type: none, o: bind, device: /danaco-server/danaco-projects/danaco-aio/environments/production/databases/postgres}
+    driver_opts: {type: none, o: bind, device: /srv/projects/danaco-aio/environments/production/databases/postgres}
   aio_redis:
     driver: local
-    driver_opts: {type: none, o: bind, device: /danaco-server/danaco-projects/danaco-aio/environments/production/data/redis}
+    driver_opts: {type: none, o: bind, device: /srv/projects/danaco-aio/environments/production/data/redis}
   aio_minio:
     driver: local
-    driver_opts: {type: none, o: bind, device: /danaco-server/danaco-projects/danaco-aio/environments/production/data/minio}
+    driver_opts: {type: none, o: bind, device: /srv/projects/danaco-aio/environments/production/data/minio}

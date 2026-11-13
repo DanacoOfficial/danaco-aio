@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Danaco AiO — seed bazy: tenant demo + użytkownik owner.
 // Uruchom z katalogu apps/api (gdzie wygenerowany jest klient Prisma):
-//   node ../../scripts/seed.mjs
-// albo z roota:  pnpm --filter @danaco-aio/api exec node ../../scripts/seed.mjs
+//   node ../../tools/aio/seed.mjs
+// albo z roota:  pnpm --filter @danaco-aio/api exec node ../../tools/aio/seed.mjs
 //
 // Hasło właściciela hashowane scrypt w formacie zgodnym z CryptoService.verifySecret:
 //   scrypt$N$r$p$saltHex$hashHex   (N=16384, r=8, p=1, długość 64 B)

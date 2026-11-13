@@ -43,14 +43,13 @@ danaco-aio/
 │  ├─ contracts/           # wspólne typy/kontrakty API (współdzielone web<->api)
 │  ├─ plugin-sdk/          # SDK dla autorów wtyczek
 │  └─ example-plugin/      # przykładowa wtyczka
-├─ infra/
-│  ├─ docker-compose.yml   # postgres + redis + minio + api
-│  └─ Caddy-aio-staging.snippet  # vhost reverse proxy + nagłówki bezp. + CSP
-├─ scripts/
+├─ deploy/
+│  └─ aio/                 # docker-compose.yml (postgres + redis + minio + api), docker-compose.override.yml, fragment Caddy
+├─ tools/aio/
 │  ├─ dev-up.sh            # start usług dev (postgres+redis+minio)
 │  ├─ seed.mjs             # seed bazy (tenant demo + owner)
 │  ├─ staging-deploy.sh    # REALNY deploy: backup -> build -> migrate deploy -> restart systemd
-│  └─ verify.sh            # lokalna bramka jakości (build + typecheck + 209 testów)
+│  └─ verify.sh            # lokalna bramka jakości (build + typecheck + testy)
 ├─ docs/
 │  └─ ARCHITEKTURA_DANACO_AIO.md   # pełny dokument architektoniczny
 └─ .github/workflows/ci.yml        # CI: build + typecheck + test
@@ -79,7 +78,7 @@ cp apps/api/.env.example apps/api/.env
 # 4) Schemat bazy + dane startowe
 pnpm --filter @danaco-aio/api prisma:generate
 pnpm --filter @danaco-aio/api exec prisma db push
-node scripts/seed.mjs            # tenant "demo" + owner
+node tools/aio/seed.mjs           # tenant "demo" + owner
 
 # 5) Start (dwa okna)
 pnpm dev:api                     # NestJS na :8091
@@ -116,17 +115,17 @@ Skrypt: robi `pg_dump` (sieć bezpieczeństwa), buduje contracts+api+web, urucha
 Przy nieudanym health checku drukuje logi i instrukcję rollbacku (kod + odtworzenie bazy z dumpa).
 
 Usługa systemd: `/etc/systemd/system/danaco-aio.service` (+ `danaco-aio.service.d/`)
-(`WorkingDirectory=/danaco-server/danaco-projects/danaco-aio/environments/production/app/apps/api`,
+(`WorkingDirectory=/srv/projects/danaco-aio/environments/production/current/apps/api`,
 `EnvironmentFile=/etc/danaco/danaco-aio/srodowisko.env`). Kontenery postgres/redis/minio:
-`deploy/aio/docker-compose.yml` + `../config/docker-compose.override.yml` (wolumeny w `../data/`).
+`deploy/aio/docker-compose.yml` + `deploy/aio/docker-compose.override.yml` (wolumeny w `environments/production/data/`).
 Tor kontenerowy (opcjonalny): `docker compose --profile container up -d`.
 
 Kopia bazy: `danaco-aio-kopia.timer` (codziennie 02:30 UTC) uruchamia `tools/aio/kopia-bazy.sh` — `pg_dump -Fc` do
-`../data/kopie/danaco_aio-<dzień tygodnia>.dump` (rotacja 7 dni, nadpisywanie, kopia na tym samym dysku).
+`environments/production/data/kopie/danaco_aio-<dzień tygodnia>.dump` (rotacja 7 dni, nadpisywanie, kopia na tym samym dysku).
 
 Brzeg (Caddy): `/etc/caddy/witryny/danaco-system.caddy` — `admin.` i `login.danaco-group.pl`
 (reverse_proxy na `127.0.0.1:8091`), `aio.danaco-group.pl` przekierowuje na `admin.`.
-`infra/Caddy-aio.snippet` opisuje stan wdrożony; `infra/Caddy-aio-staging.snippet` jest historyczny (domeny danaco-core.pl).
+`deploy/aio/Caddy-aio.snippet` opisuje stan wdrożony.
 
 ---
 

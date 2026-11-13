@@ -10,9 +10,9 @@ Danaco Official, sesje rozwoju.
 | Plik/katalog | Rola | Kto tworzy | Trwały |
 |---|---|---|---|
 | `README.md` | ten opis | Danaco Agent (G3) | tak |
-| `ARCHITEKTURA_DANACO_AIO.md` | NIEZNANE – do decyzji | sesje rozwoju | tak |
-| `PLUGIN-SANDBOX.md` | NIEZNANE – do decyzji | sesje rozwoju | tak |
-| `RLS-ACTIVATION.md` | NIEZNANE – do decyzji | sesje rozwoju | tak |
+| `ARCHITEKTURA_DANACO_AIO.md` | architektura docelowej platformy | sesje rozwoju | tak |
+| `PLUGIN-SANDBOX.md` | projekt izolacji wtyczek (sandbox) | sesje rozwoju | tak |
+| `RLS-ACTIVATION.md` | aktywacja izolacji tenantów (Row Level Security) | sesje rozwoju | tak |
 
 ## Sprzątanie
 Zawartość zarządzana przez git; zmiany przez commit w repozytorium projektu. Pozycję spoza wykazu dopisuje ten, kto ją zakłada.

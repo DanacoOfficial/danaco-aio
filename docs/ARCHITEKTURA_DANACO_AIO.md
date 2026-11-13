@@ -213,7 +213,7 @@ Wszystkie pola w **camelCase**. Indeksy po `tenantId` (i parach np. `[tenantId, 
 ## 13. Powiązane artefakty
 
 - `README.md` — uruchomienie (dev/staging), zmienne środowiskowe, porty.
-- `infra/docker-compose.yml` — usługi (postgres/redis/minio/api).
-- `infra/Caddy-aio-staging.snippet` — brzeg, nagłówki bezpieczeństwa, CSP.
+- `deploy/aio/docker-compose.yml` — usługi (postgres/redis/minio/api).
+- `deploy/aio/Caddy-aio.snippet` — opis brzegu, nagłówków bezpieczeństwa.
 - `.github/workflows/ci.yml` — CI (build + typecheck + test).
-- `scripts/` — `dev-up.sh`, `seed.mjs`, `staging-deploy.sh`.
+- `tools/aio/` — `dev-up.sh`, `seed.mjs`, `staging-deploy.sh`, `kopia-bazy.sh`, `verify.sh`.

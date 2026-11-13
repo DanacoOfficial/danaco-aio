@@ -3,4 +3,4 @@
 # Aktywacja (jednorazowo): git config core.hooksPath .githooks
 set -euo pipefail
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-exec "${REPO_ROOT}/scripts/verify.sh"
+exec "${REPO_ROOT}/tools/aio/verify.sh"

@@ -3,14 +3,14 @@
 # NIE uruchamia kontenera api — backend developer odpala lokalnie (pnpm dev:api).
 set -euo pipefail
 
-# Katalog repo (skrypt leży w scripts/).
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-COMPOSE_FILE="${REPO_ROOT}/infra/docker-compose.yml"
-# Na danaco-server wolumeny produkcji są przypięte nadpisaniem w environments/production/config;
+# Katalog repo (skrypt leży w tools/aio/).
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+COMPOSE_FILE="${REPO_ROOT}/deploy/aio/docker-compose.yml"
+# Na danaco-kvm-gra2 wolumeny produkcji są przypięte nadpisaniem deploy/aio/docker-compose.override.yml;
 # bez niego compose odtworzyłby kontenery z inną konfiguracją wolumenów.
-OVERRIDE_FILE="${REPO_ROOT}/../config/docker-compose.override.yml"
+OVERRIDE_FILE="${REPO_ROOT}/deploy/aio/docker-compose.override.yml"
 COMPOSE_ARGS=(-f "${COMPOSE_FILE}")
-[[ -f "${OVERRIDE_FILE}" ]] && COMPOSE_ARGS+=(-f "${OVERRIDE_FILE}")
+[[ -d /srv/projects/danaco-aio/environments/production/databases/postgres && -f "${OVERRIDE_FILE}" ]] && COMPOSE_ARGS+=(-f "${OVERRIDE_FILE}")
 
 cd "${REPO_ROOT}"
 
@@ -40,5 +40,5 @@ echo
 echo "[dev-up] Dalej:"
 echo "  1) cp apps/api/.env.example apps/api/.env   # ustaw SESSION_SECRET i ENC_KEY (openssl rand -hex 32)"
 echo "  2) pnpm --filter @danaco-aio/api exec prisma db push   # schemat do bazy"
-echo "  3) node scripts/seed.mjs                    # tenant demo + owner"
+echo "  3) node tools/aio/seed.mjs                   # tenant demo + owner"
 echo "  4) pnpm dev:api    (oraz w drugim oknie)  pnpm dev:web"

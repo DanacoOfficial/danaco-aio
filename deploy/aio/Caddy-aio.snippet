@@ -1,9 +1,8 @@
-# Danaco AiO — produkcyjne vhosty (stan po przeprowadzce i audycie 07.10.2026).
+# Danaco AiO — produkcyjne vhosty.
 # WDROZONE w /etc/caddy/witryny/danaco-system.caddy (importowane z /etc/caddy/Caddyfile):
 #   admin.danaco-group.pl, login.danaco-group.pl -> reverse_proxy 127.0.0.1:8091 (ten sam backend; SPA rozroznia host)
 #   aio.danaco-group.pl -> redir 301 na https://admin.danaco-group.pl{uri}
 # Backend: danaco-aio.service (node dist/main.js, LISTEN_HOST=127.0.0.1), sekrety /etc/danaco/secrets/danaco-aio/srodowisko.env.
 # Naglowki: HSTS, X-Frame-Options DENY, nosniff, COOP/CORP same-origin; /metrics -> 404 na brzegu.
-# Dziennik dostepu: /danaco-server/danaco-services/logs/danaco-aio/production/caddy/danaco-aio.access.log
 # SSO: cookie Domain=.danaco-group.pl, WebAuthn RP_ID=danaco-group.pl.
 # Ten plik jest tylko opisem — zrodlem prawdy jest plik witryny Caddy powyzej.

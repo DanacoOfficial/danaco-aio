@@ -1,10 +1,9 @@
 #!/bin/bash
 # Danaco AiO — dobowa kopia bazy danaco_aio (kontener danaco-aio-postgres-1, 127.0.0.1:5433).
-# Dodane w audycie 07.10.2026 (wczesniej bazy nikt nie kopiowal).
 # Rotacja tygodniowa bez kasowania: plik danaco_aio-<dzien tygodnia>.dump jest nadpisywany co 7 dni.
 # Odtworzenie: docker exec -i danaco-aio-postgres-1 pg_restore -U aio -d danaco_aio --clean --if-exists < PLIK
 set -euo pipefail
-KAT="${KAT:-/danaco-server/danaco-projects/danaco-aio/environments/production/data/kopie}"
+KAT="${KAT:-/srv/projects/danaco-aio/environments/production/data/kopie}"
 DZIEN="$(LC_ALL=C date -u +%a)"
 CEL="$KAT/danaco_aio-$DZIEN.dump"
 TMP="$CEL.tworzenie"
