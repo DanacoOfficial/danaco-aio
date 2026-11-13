@@ -52,7 +52,7 @@ async function bootstrap() {
     try { return new URL(u).hostname.toLowerCase() } catch { return null }
   }
 
-  // CSP realny (audyt R11) — dopasowany do SPA: zewnętrzne /assets ('self') + Google Fonts.
+  // CSP realny (ustalenie audytu) — dopasowany do SPA: zewnętrzne /assets ('self') + Google Fonts.
   app.use(
     helmet({
       crossOriginEmbedderPolicy: false,
@@ -86,7 +86,7 @@ async function bootstrap() {
 
   app.use(cookieParser())
 
-  // CSRF (audyt R6): cookie sesji jest sameSite=lax. Chronimy mutacje NIOSĄCE cookie sesji —
+  // CSRF (ustalenie audytu): cookie sesji jest sameSite=lax. Chronimy mutacje NIOSĄCE cookie sesji —
   // Origin/Referer musi wskazywać dozwolony host. Webhooki Meta (bez cookie) oraz login/rejestracja
   // (jeszcze bez sesji) nie są dotknięte. GET-y pomijamy (nie zmieniają stanu).
   const MUTATING = new Set(['POST', 'PUT', 'PATCH', 'DELETE'])

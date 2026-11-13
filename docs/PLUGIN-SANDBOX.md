@@ -1,6 +1,6 @@
-# Sandbox wtyczek — projekt izolacji third-party (audyt R5)
+# Sandbox wtyczek — projekt izolacji third-party (ustalenie audytu o izolacji wtyczek)
 
-## Stan obecny (P3.4, wdrożone)
+## Stan obecny (wdrożone)
 - Wtyczki wykonują się **in-process**; host (`buildHostApi`) gatuje capability (storage.kv,
   http.outbound z allowlistą hostów, events.subscribe) — ale kod wtyczki ma teoretycznie dostęp
   do `require`/`fs`/`net`, bo działa w procesie hosta.

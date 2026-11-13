@@ -9,7 +9,7 @@ Sesje Danaco Agent i administrator.
 ## Wykaz
 | Plik/katalog | Rola | Kto tworzy | Trwały |
 |---|---|---|---|
-| `README.md` | ten opis | Danaco Agent (G3) | tak |
+| `README.md` | ten opis | Danaco Agent (pakiet uzupełnienia luk: README katalogów funkcjonalnych) | tak |
 | `aio/` | produkt `aio`: `dev-up.sh`, `kopia-bazy.sh`, `seed.mjs`, `staging-deploy.sh`, `verify.sh` | sesje rozwoju | tak |
 
 ## Sprzątanie

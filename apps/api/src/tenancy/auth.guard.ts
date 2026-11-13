@@ -21,7 +21,7 @@ export interface AuthedRequest extends Request {
  *
  * Rejestrowany GLOBALNIE jako APP_GUARD (secure-by-default): każda trasa wymaga sesji,
  * o ile nie oznaczono jej @Public(). Dzięki temu NOWY kontroler jest domyślnie chroniony
- * (naprawa R4 'nowy kontroler = publiczny'). Cache'uje wynik w req.auth, więc gdy kontroler
+ * (naprawa ustalenia audytu 'nowy kontroler = publiczny'). Cache'uje wynik w req.auth, więc gdy kontroler
  * dodatkowo deklaruje @UseGuards(AuthGuard), nie dubluje zapytań do bazy.
  */
 @Injectable()

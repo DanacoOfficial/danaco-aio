@@ -67,7 +67,7 @@ export class SessionService {
 
   /**
    * Unieważnia WSZYSTKIE sesje użytkownika z wyjątkiem opcjonalnie wskazanej (keepSessionId).
-   * Audyt W-2: po zmianie hasła/PIN/usunięciu passkey wymuszamy ponowne logowanie na innych urządzeniach.
+   * Ustalenie audytu o unieważnianiu sesji: po zmianie hasła/PIN/usunięciu passkey wymuszamy ponowne logowanie na innych urządzeniach.
    */
   async invalidateAll(userId: string, keepSessionId?: string) {
     const res = await this.prisma.session.deleteMany({

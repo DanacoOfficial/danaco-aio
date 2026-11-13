@@ -2,7 +2,7 @@
  * Hooki React Query dla modułu poczty.
  * - klucze zapytań (mailKeys) spójne i scoped per konto/folder,
  * - useInfiniteQuery dla listy (paginacja po offset/limit, audyt: "Załaduj więcej"),
- * - wszystkie queryFn przekazują { signal } do mailApi (AbortController — audyt K1),
+ * - wszystkie queryFn przekazują { signal } do mailApi (AbortController — ustalenie audytu),
  * - mutacje unieważniają odpowiednie zapytania.
  */
 import {

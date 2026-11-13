@@ -42,7 +42,7 @@ export class PluginCapabilityError extends Error {
 }
 
 /**
- * BRAMA BEZPIECZEŃSTWA (audyt R5): dopóki NIE istnieje sandbox izolujący wykonanie
+ * BRAMA BEZPIECZEŃSTWA (ustalenie audytu o izolacji wtyczek): dopóki NIE istnieje sandbox izolujący wykonanie
  * (worker_threads/isolate — patrz docs/PLUGIN-SANDBOX.md), wolno wykonywać in-process
  * WYŁĄCZNIE wtyczki `trust: 'first-party'` (zaufane, dostarczane z platformą). Wtyczka
  * third-party uruchomiona in-process miałaby pełny dostęp do require/fs/net poza host API

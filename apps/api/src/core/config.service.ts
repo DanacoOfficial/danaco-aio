@@ -4,7 +4,7 @@ import crypto from 'node:crypto'
 /**
  * Konfiguracja platformy + sekrety. ENC_KEY/SESSION_SECRET MUSZĄ pochodzić ze środowiska
  * (sekret-store / systemd LoadCredential) — w przeciwieństwie do dawnego danaco-mail
- * NIE generujemy ich na dysk obok bazy (lekcja z audytu: K-1).
+ * NIE generujemy ich na dysk obok bazy (lekcja z audytu o sekretach zapisywanych na dysk).
  */
 @Injectable()
 export class AppConfig {

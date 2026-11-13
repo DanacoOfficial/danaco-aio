@@ -84,7 +84,7 @@ describe('AuthService.register', () => {
     ).rejects.toMatchObject({ response: { error: 'email_taken' } })
   })
 
-  it('domyka wyscig: P2002 z bazy -> email_taken (R2)', async () => {
+  it('domyka wyscig: P2002 z bazy -> email_taken (ustalenie audytu o unikalności e-maila)', async () => {
     // check przeszedl (null), ale insert trafil w unikalny indeks email
     prisma.user.findUnique.mockResolvedValueOnce(null)
     prisma.$transaction.mockRejectedValueOnce(Object.assign(new Error('unique'), { code: 'P2002' }))
@@ -135,13 +135,13 @@ describe('AuthService.login / pin', () => {
     expect(res.cookies['aio_session']).toBeTruthy()
   })
 
-  it('login: deterministyczne wyszukanie po email (findUnique, nie findFirst) — R2', async () => {
+  it('login: deterministyczne wyszukanie po email (findUnique, nie findFirst) — ustalenie audytu o unikalności e-maila', async () => {
     const hash = crypto.hashSecret('haslo12345')
     prisma.user.findUnique.mockResolvedValue({
       id: 'u1', tenantId: 't1', email: 'a@b.pl', displayName: 'A', role: 'member', passwordHash: hash,
     })
     await svc.login(makeReq(), makeRes(), { email: 'A@B.pl', password: 'haslo12345' })
-    // klucz R2: login pyta o UNIKALNY email (znormalizowany), nie o pierwszy z brzegu
+    // sedno ustalenia audytu o unikalności e-maila: login pyta o UNIKALNY email (znormalizowany), nie o pierwszy z brzegu
     expect(prisma.user.findUnique).toHaveBeenCalledWith({ where: { email: 'a@b.pl' } })
   })
 
@@ -160,7 +160,7 @@ describe('AuthService.login / pin', () => {
     ).rejects.toMatchObject({ response: { error: 'bad_credentials' } })
   })
 
-  it('setPin: zapisuje hash PIN i uniewaznia pozostale sesje (W-2)', async () => {
+  it('setPin: zapisuje hash PIN i uniewaznia pozostale sesje (ustalenie audytu o unieważnianiu sesji)', async () => {
     const req: any = makeReq()
     req.cookies['aio_session'] = 'bieżąca'
     await svc.setPin(req, { userId: 'u1', tenantId: 't1', role: 'owner', permissions: [] }, { pin: '1234' })

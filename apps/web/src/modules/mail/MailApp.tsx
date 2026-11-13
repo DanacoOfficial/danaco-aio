@@ -176,7 +176,7 @@ export function MailApp() {
     [folders, moveTo],
   )
 
-  // ---------- operacje masowe (audyt K2) ----------
+  // ---------- operacje masowe (ustalenie audytu) ----------
   const bulkUids = useMemo(() => Array.from(selected), [selected])
 
   const bulkRead = useCallback(

@@ -1,6 +1,6 @@
 # RAG — ścieżka do wyszukiwania SEMANTYCZNEGO (pgvector + embeddingi)
 
-## Stan obecny (P3.2)
+## Stan obecny (wyszukiwanie pełnotekstowe)
 `RagService` używa **PostgreSQL Full-Text Search** (`tsvector`/`tsquery`, ranking `ts_rank`,
 konfiguracja `simple`) zamiast dawnego ILIKE. To realny ranking trafności — ale to wyszukiwanie
 LEKSYKALNE (dopasowanie słów), nie semantyczne (znaczenia).

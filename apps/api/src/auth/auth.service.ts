@@ -33,7 +33,7 @@ interface PublicUser {
  *
  * Każde zapytanie domenowe scopowane po tenantId tam, gdzie to ma sens; login po globalnie
  * unikalnym email. Globalna unikalność email wymuszana w BAZIE (User.email @unique) — login
- * używa findUnique, więc nie da się trafić w arbitralnego usera obcego tenanta (R2).
+ * używa findUnique, więc nie da się trafić w arbitralnego usera obcego tenanta (ustalenie audytu o unikalności e-maila).
  */
 @Injectable()
 export class AuthService {
@@ -112,7 +112,7 @@ export class AuthService {
     return { ok: true, user: this.toPublic(user) }
   }
 
-  /** Logowanie hasłem. Email globalnie unikalny (DB) -> findUnique, deterministyczne (R2). */
+  /** Logowanie hasłem. Email globalnie unikalny (DB) -> findUnique, deterministyczne (ustalenie audytu o unikalności e-maila). */
   async login(req: Request, res: Response, body: unknown): Promise<{ ok: true; user: PublicUser }> {
     const p = loginSchema.safeParse(body)
     if (!p.success) throw new BadRequestException({ error: 'invalid' })
@@ -127,7 +127,7 @@ export class AuthService {
   }
 
   /**
-   * Ustawienie PIN (za AuthGuard). Po zmianie unieważniamy pozostałe sesje usera (audyt W-2),
+   * Ustawienie PIN (za AuthGuard). Po zmianie unieważniamy pozostałe sesje usera (ustalenie audytu o unieważnianiu sesji),
    * zostawiając bieżącą.
    */
   async setPin(req: Request, auth: AuthContext, body: unknown): Promise<{ ok: true }> {
@@ -152,7 +152,7 @@ export class AuthService {
     return { ok: true }
   }
 
-  /** Logowanie PIN-em (email + PIN). Email globalnie unikalny (DB) -> findUnique (R2). */
+  /** Logowanie PIN-em (email + PIN). Email globalnie unikalny (DB) -> findUnique (ustalenie audytu o unikalności e-maila). */
   async pinLogin(req: Request, res: Response, body: unknown): Promise<{ ok: true; user: PublicUser }> {
     const p = pinLoginSchema.safeParse(body)
     if (!p.success) throw new BadRequestException({ error: 'invalid' })

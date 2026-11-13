@@ -43,7 +43,7 @@ fi
 GIT_SHA="$(git rev-parse --short HEAD 2>/dev/null || echo 'unknown')"
 step "Wdrażam commit ${GIT_SHA} (gałąź $(git branch --show-current 2>/dev/null || echo '?'))"
 
-# 1) Backup bazy PRZED migracją (sieć bezpieczeństwa — audyt R10: brak backupów)
+# 1) Backup bazy PRZED migracją (sieć bezpieczeństwa — ustalenie audytu: brak backupów)
 step "1/5 Backup bazy ${PG_DB} -> ${BACKUP_DIR}"
 mkdir -p "${BACKUP_DIR}"
 STAMP="$(date -u +%Y%m%d_%H%M%S)"
