@@ -9,7 +9,7 @@ Danaco Official, sesje rozwoju.
 ## Wykaz
 | Plik/katalog | Rola | Kto tworzy | Trwały |
 |---|---|---|---|
-| `README.md` | ten opis | Danaco Agent (pakiet uzupełnienia luk: README katalogów funkcjonalnych) | tak |
+| `README.md` | ten opis | Danaco Agent (G3) | tak |
 | `ARCHITEKTURA_DANACO_AIO.md` | NIEZNANE – do decyzji | sesje rozwoju | tak |
 | `PLUGIN-SANDBOX.md` | NIEZNANE – do decyzji | sesje rozwoju | tak |
 | `RLS-ACTIVATION.md` | NIEZNANE – do decyzji | sesje rozwoju | tak |

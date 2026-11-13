@@ -4,7 +4,7 @@ import { PluginsService } from './plugins.service.js'
 import { PluginKvStore } from './kv.store.js'
 
 /**
- * Host wtyczek/rozszerzeń (platforma — first-party).
+ * Host wtyczek/rozszerzeń (Faza D — first-party).
  *
  * Dostarcza: rejestr i instalację wtyczek per-tenant (model InstalledPlugin),
  * magazyn KV per-(tenant,plugin) (PluginKvStore) oraz host API wstrzykiwane do

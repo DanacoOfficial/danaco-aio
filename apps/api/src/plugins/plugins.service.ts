@@ -87,13 +87,13 @@ export class PluginsService {
   }
 
   /**
-   * Brama bezpieczeństwa (ustalenie audytu o izolacji wtyczek): blokuje instalację/uruchomienie wtyczek innych niż
+   * Brama bezpieczeństwa (R5): blokuje instalację/uruchomienie wtyczek innych niż
    * first-party, dopóki nie ma sandboxa izolującego (docs/PLUGIN-SANDBOX.md).
    * In-process third-party = pełny dostęp require/fs/net poza host API — niedopuszczalne.
    */
   private assertTrusted(manifest: PluginManifest): void {
     if (!isInProcessExecutionAllowed(manifest)) {
-      this.logger.warn(`Zablokowano wtyczkę "${manifest.id}" (trust=${manifest.trust}) — brak sandboxa (ustalenie audytu o izolacji wtyczek)`)
+      this.logger.warn(`Zablokowano wtyczkę "${manifest.id}" (trust=${manifest.trust}) — brak sandboxa (R5)`)
       throw new BadRequestException({ error: 'untrusted_plugin_blocked' })
     }
   }

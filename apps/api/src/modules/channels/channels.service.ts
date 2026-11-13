@@ -42,7 +42,7 @@ export class ChannelsService {
   constructor(
     private readonly store: ConversationStore,
     private readonly emailConnector: EmailConnector,
-    // Konektory komunikatorów. @Optional, by istniejące testy (new ChannelsService(store, email))
+    // Konektory komunikatorów (Faza B). @Optional, by istniejące testy (new ChannelsService(store, email))
     // oraz konfiguracje bez tych konektorów nadal działały. DI dostarczy je z ChannelsModule.
     @Optional() private readonly whatsappConnector?: WhatsappConnector,
     @Optional() private readonly messengerConnector?: MessengerConnector,

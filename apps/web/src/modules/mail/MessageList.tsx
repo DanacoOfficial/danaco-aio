@@ -1,6 +1,6 @@
 /**
  * Lista wiadomości: wyszukiwanie (debounce), zaznaczanie wielokrotne z akcjami
- * masowymi (ustalenie audytu), paginacja przez "Załaduj więcej" + infinite scroll
+ * masowymi (audyt K2), paginacja przez "Załaduj więcej" + infinite scroll
  * (IntersectionObserver). Każdy wiersz pokazuje nadawcę, temat, datę, ikony
  * (załącznik, flaga przełączalna). Dostępność: lista przycisków, aria-current
  * na otwartej wiadomości, checkboxy z etykietami.

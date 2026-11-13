@@ -1,4 +1,4 @@
-# Desktop/Electron — specyfikacja wdrożenia backendów sprzętu
+# Desktop/Electron — specyfikacja wdrożenia backendów sprzętu (P3.5)
 
 ## Status środowiskowy (uczciwie)
 Serwer VPS NIE ma środowiska Electron (brak GUI) ani realnego sprzętu (skanery/drukarki/BT).

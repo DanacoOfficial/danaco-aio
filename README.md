@@ -149,7 +149,7 @@ Brzeg (Caddy): `/etc/caddy/witryny/danaco-system.caddy` — `admin.` i `login.da
 | `ANTHROPIC_API_KEY` | klucz Claude (funkcje AI aktywne po ustawieniu)               | nie      |
 | `DEEPL_API_KEY`   | klucz DeepL (tłumaczenia)                                        | nie      |
 
-> Bezpieczeństwo (lekcja z audytu o sekretach zapisywanych na dysk): `SESSION_SECRET` i `ENC_KEY` **muszą** pochodzić ze środowiska
+> Bezpieczeństwo (lekcja z audytu K-1): `SESSION_SECRET` i `ENC_KEY` **muszą** pochodzić ze środowiska
 > / sekret-store. W produkcji `config.service` rzuca błędem, jeśli ich brak lub mają wartość `CHANGEME…`.
 > Nie zapisuj sekretów na dysk obok bazy.
 

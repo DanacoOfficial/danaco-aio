@@ -140,7 +140,7 @@ describe('host API — egzekwowanie zdolności (capability check)', () => {
   })
 })
 
-describe('isInProcessExecutionAllowed (brama trust, ustalenie audytu o izolacji wtyczek)', () => {
+describe('isInProcessExecutionAllowed (brama trust, R5)', () => {
   it('dopuszcza first-party', () => {
     expect(isInProcessExecutionAllowed({ trust: 'first-party' })).toBe(true)
   })

@@ -9,7 +9,7 @@ Aplikacje i usługi repozytorium, budowa wydania.
 ## Wykaz
 | Plik/katalog | Rola | Kto tworzy | Trwały |
 |---|---|---|---|
-| `README.md` | ten opis | Danaco Agent (pakiet uzupełnienia luk: README katalogów funkcjonalnych) | tak |
+| `README.md` | ten opis | Danaco Agent (G3) | tak |
 | `contracts/` | produkt `contracts`: `package.json`, `src/`, `tsconfig.json` | sesje rozwoju | tak |
 | `example-plugin/` | produkt `example-plugin`: `package.json`, `src/`, `tsconfig.json` | sesje rozwoju | tak |
 | `plugin-sdk/` | produkt `plugin-sdk`: `package.json`, `src/`, `tsconfig.json` | sesje rozwoju | tak |

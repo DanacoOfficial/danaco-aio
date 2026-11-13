@@ -1,7 +1,7 @@
 /**
  * Warstwa dostępu do API poczty (/api/mail/*). Używa cienkiego klienta
  * src/lib/api.ts (credentials include, typowane błędy ApiClientError).
- * Każde wywołanie przyjmuje opcjonalny AbortSignal (ustalenie audytu — anulowanie
+ * Każde wywołanie przyjmuje opcjonalny AbortSignal (audyt K1 — anulowanie
  * zapytań w locie przy zmianie widoku / odmontowaniu).
  */
 import { api } from '../../lib/api'
@@ -86,7 +86,7 @@ export const mailApi = {
   remove: (accountId: string, body: { folder: string; uid: number }, signal?: AbortSignal) =>
     api.post<{ moved?: boolean; deleted?: boolean; to?: string }>(`/mail/${enc(accountId)}/delete`, body, signal),
 
-  // ---------- operacje masowe (ustalenie audytu) ----------
+  // ---------- operacje masowe (audyt K2) ----------
   bulkFlag: (
     accountId: string,
     body: { folder: string; uids: number[]; flag: string; value: boolean },

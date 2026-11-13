@@ -1,7 +1,7 @@
 # Architektura platformy Danaco AiO
 
 > Dokument architektoniczny docelowej platformy. Opisuje **co budujemy i jak to działa** —
-> nie jest przewodnikiem implementacyjnym. Stan: wersja robocza dla fazowania: Fundament, Komunikacja, AI + Narzędzia, Praca/Rozrywka + Desktop.
+> nie jest przewodnikiem implementacyjnym. Stan: wersja robocza dla fazowania F-A…F-D.
 
 **Marka:** zieleń `#1A4D2E` / `#0C1F14`, złoto `#B5A17C`.
 **Charakter:** wielomodulowy SaaS, modularny monolit, multi-tenant z izolacją po `tenantId`
@@ -13,14 +13,14 @@
 
 | # | Decyzja | Uzasadnienie |
 | - | ------- | ------------ |
-| 1 | **Modularny monolit** zamiast mikroserwisów | Jeden zespół, szybkie wydania, niski koszt operacyjny; granice modułów wymuszone w kodzie (moduły Nest), gotowe do późniejszego wydzielenia. |
-| 2 | **NestJS (ESM + NodeNext)** | DI, dekoratory, czytelne moduły; ESM zgodny z nowoczesnym ekosystemem; import z rozszerzeniem `.js`. |
-| 3 | **PostgreSQL + Prisma** | Relacyjny model multi-tenant, RLS, transakcje; Prisma jako warstwa typowanego dostępu. |
-| 4 | **Redis + BullMQ** | Kolejki (wysyłka zaplanowana, synchronizacja kont), cache, pub/sub. |
-| 5 | **React + Vite (web)**, **Electron (desktop)** | Wspólna powłoka SPA; desktop dodaje agenta lokalnego (sprzęt, BT, telefon). |
-| 6 | **Multi-tenant: jedna baza, scoping + RLS** | Niższy koszt niż baza-na-tenanta; izolacja egzekwowana dwuwarstwowo (serwis + RLS). |
-| 7 | **AI: Claude (API + MCP)**, **DeepL** | Asystent i akcje AI przez MCP; tłumaczenia DeepL; klucze opcjonalne (funkcje aktywne po konfiguracji). |
-| 8 | **Sesje cookie + WebAuthn** | Bezhasłowe logowanie sprzętowe; sesje serwerowe z rotacją. |
+| D-1 | **Modularny monolit** zamiast mikroserwisów | Jeden zespół, szybkie wydania, niski koszt operacyjny; granice modułów wymuszone w kodzie (moduły Nest), gotowe do późniejszego wydzielenia. |
+| D-2 | **NestJS (ESM + NodeNext)** | DI, dekoratory, czytelne moduły; ESM zgodny z nowoczesnym ekosystemem; import z rozszerzeniem `.js`. |
+| D-3 | **PostgreSQL + Prisma** | Relacyjny model multi-tenant, RLS, transakcje; Prisma jako warstwa typowanego dostępu. |
+| D-4 | **Redis + BullMQ** | Kolejki (wysyłka zaplanowana, synchronizacja kont), cache, pub/sub. |
+| D-5 | **React + Vite (web)**, **Electron (desktop)** | Wspólna powłoka SPA; desktop dodaje agenta lokalnego (sprzęt, BT, telefon). |
+| D-6 | **Multi-tenant: jedna baza, scoping + RLS** | Niższy koszt niż baza-na-tenanta; izolacja egzekwowana dwuwarstwowo (serwis + RLS). |
+| D-7 | **AI: Claude (API + MCP)**, **DeepL** | Asystent i akcje AI przez MCP; tłumaczenia DeepL; klucze opcjonalne (funkcje aktywne po konfiguracji). |
+| D-8 | **Sesje cookie + WebAuthn** | Bezhasłowe logowanie sprzętowe; sesje serwerowe z rotacją. |
 
 ---
 
@@ -175,7 +175,7 @@ Wszystkie pola w **camelCase**. Indeksy po `tenantId` (i parach np. `[tenantId, 
 ## 10. Bezpieczeństwo (synteza audytu)
 
 - **Sekrety ze środowiska / sekret-store** — `SESSION_SECRET`, `ENC_KEY` nigdy na dysk obok bazy
-  (lekcja z audytu o sekretach zapisywanych na dysk). W produkcji brak sekretu = błąd startu.
+  (lekcja K-1). W produkcji brak sekretu = błąd startu.
 - **CSP włączone na brzegu** (Caddy) + nagłówki: HSTS, X-Frame-Options, X-Content-Type-Options,
   Referrer-Policy, Permissions-Policy, COOP/CORP.
 - **IMAP/SMTP**: paginacja po UID, timeouty + `Promise.race`, retry/reconnect, logowanie błędów,
@@ -189,10 +189,10 @@ Wszystkie pola w **camelCase**. Indeksy po `tenantId` (i parach np. `[tenantId, 
 
 | Faza | Zakres | Rezultat |
 | ---- | ------ | -------- |
-| **1. Fundament** | rdzeń (config/prisma/crypto/health), tenancy, auth (sesje + WebAuthn), CI, infra dev/staging, host wtyczek (szkielet) | platforma kompiluje się i uruchamia; multi-tenant + logowanie |
-| **2. Komunikacja** | migracja poczty z `danaco-mail` (IMAP/SMTP, ujednolicona skrzynka, wysyłka zaplanowana), kanały Meta | strefa KOMUNIKACJA produkcyjna |
-| **3. AI + Narzędzia** | asystent Claude (MCP/API), DeepL, narzędzia | strefa NARZĘDZIA |
-| **4. Praca/Rozrywka + Desktop** | moduły PRACA/ROZRYWKA, powłoka Electron + agent lokalny (sprzęt/BT) | pełen zakres platformy |
+| **F-A — Fundament** | rdzeń (config/prisma/crypto/health), tenancy, auth (sesje + WebAuthn), CI, infra dev/staging, host wtyczek (szkielet) | platforma kompiluje się i uruchamia; multi-tenant + logowanie |
+| **F-B — Komunikacja** | migracja poczty z `danaco-mail` (IMAP/SMTP, ujednolicona skrzynka, wysyłka zaplanowana), kanały Meta | strefa KOMUNIKACJA produkcyjna |
+| **F-C — AI + Narzędzia** | asystent Claude (MCP/API), DeepL, narzędzia | strefa NARZĘDZIA |
+| **F-D — Praca/Rozrywka + Desktop** | moduły PRACA/ROZRYWKA, powłoka Electron + agent lokalny (sprzęt/BT) | pełen zakres platformy |
 
 ---
 
@@ -200,13 +200,13 @@ Wszystkie pola w **camelCase**. Indeksy po `tenantId` (i parach np. `[tenantId, 
 
 | # | Ryzyko | Obszar | Mitygacja |
 | - | ------ | ------ | --------- |
-| 1 | Wyciek danych między tenantami | Izolacja | Scoping w serwisach + RLS; testy izolacji; AAD=tenantId dla sekretów |
-| 2 | Naruszenie ToS platform Meta | Konektory | Tylko oficjalne API/webhooki; limity; zgody użytkownika; monitoring zmian ToS |
-| 3 | Przekazywanie danych osobowych do AI | RODO | Minimalizacja danych; klucze opcjonalne; umowy powierzenia; transparentność wobec użytkownika |
-| 4 | Tłumaczenia treści (DeepL) — dane w transmisji | RODO | Szyfrowanie w tranzycie; opt-in; brak retencji po stronie usługi (zgodnie z umową) |
-| 5 | Kompromitacja sekretów (ENC_KEY) | Bezpieczeństwo | Sekret-store; rotacja; brak zapisu na dysk; AES-256-GCM |
-| 6 | Dostęp wtyczek poza zakresem | Host wtyczek | Model uprawnień egzekwowany per-wywołanie; izolacja per-tenant |
-| 7 | Dostęp agenta lokalnego do sprzętu/telefonu | Desktop | Zgody OS; jawne uprawnienia; kanał IPC ograniczony do powłoki |
+| R-1 | Wyciek danych między tenantami | Izolacja | Scoping w serwisach + RLS; testy izolacji; AAD=tenantId dla sekretów |
+| R-2 | Naruszenie ToS platform Meta | Konektory | Tylko oficjalne API/webhooki; limity; zgody użytkownika; monitoring zmian ToS |
+| R-3 | Przekazywanie danych osobowych do AI | RODO | Minimalizacja danych; klucze opcjonalne; umowy powierzenia; transparentność wobec użytkownika |
+| R-4 | Tłumaczenia treści (DeepL) — dane w transmisji | RODO | Szyfrowanie w tranzycie; opt-in; brak retencji po stronie usługi (zgodnie z umową) |
+| R-5 | Kompromitacja sekretów (ENC_KEY) | Bezpieczeństwo | Sekret-store; rotacja; brak zapisu na dysk; AES-256-GCM |
+| R-6 | Dostęp wtyczek poza zakresem | Host wtyczek | Model uprawnień egzekwowany per-wywołanie; izolacja per-tenant |
+| R-7 | Dostęp agenta lokalnego do sprzętu/telefonu | Desktop | Zgody OS; jawne uprawnienia; kanał IPC ograniczony do powłoki |
 
 ---
 

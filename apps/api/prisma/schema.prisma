@@ -22,7 +22,7 @@ model Tenant {
   emailAccounts EmailAccount[]
   plugins       InstalledPlugin[]
   conversations Conversation[]
-  // Ustalenie audytu o kasowaniu danych tenanta: FK tenantId na tabelach bez ścieżki kaskady — usunięcie tenanta kasuje też te rekordy (RODO).
+  // P0.5 (R8): FK tenantId na tabelach bez ścieżki kaskady — usunięcie tenanta kasuje też te rekordy (RODO).
   scheduledMessages  ScheduledMessage[]
   calendars          Calendar[]
   contacts           Contact[]
@@ -39,7 +39,7 @@ model Tenant {
 model User {
   id           String   @id @default(uuid())
   tenantId     String
-  email        String   @unique // globalnie unikalny: login po samym email jest deterministyczny (ustalenie audytu o unikalności e-maila)
+  email        String   @unique // globalnie unikalny: login po samym email jest deterministyczny (R2)
   displayName  String   @default("")
   role         String   @default("member")
   passwordHash String?
@@ -212,7 +212,7 @@ model Pref {
   @@map("prefs")
 }
 
-// ════════ PRACA (kalendarz / kontakty / zadania) ════════
+// ════════ FAZA C — PRACA (kalendarz / kontakty / zadania) ════════
 
 model Calendar {
   id        String   @id @default(uuid())
@@ -315,7 +315,7 @@ model Task {
   @@map("tasks")
 }
 
-// ════════ KOMUNIKATORY (konektory poza e-mail) ════════
+// ════════ FAZA B — KOMUNIKATORY (konektory poza e-mail) ════════
 
 model ChannelAccount {
   id        String   @id @default(uuid())
@@ -335,7 +335,7 @@ model ChannelAccount {
   @@map("channel_accounts")
 }
 
-// ════════ PLATFORMA (wtyczki / powiadomienia / audyt AI) ════════
+// ════════ FAZA D — PLATFORMA (wtyczki / powiadomienia / audyt AI) ════════
 
 model PluginKv {
   id        String   @id @default(uuid())

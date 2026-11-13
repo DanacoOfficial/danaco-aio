@@ -1,4 +1,4 @@
-# RLS — aktywacja egzekwowania izolacji tenantów
+# RLS — aktywacja egzekwowania izolacji tenantów (P0.3 / R1)
 
 ## Stan obecny (po migracji `*_rls_tenant_policies`)
 
