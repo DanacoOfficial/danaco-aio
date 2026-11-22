@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 Danaco Official | Danaco Holding Group Sp. z o.o. All rights reserved.
+# Use is subject to license terms: see the LICENSE file or https://www.danaco-group.pl
+# https://github.com/DanacoOfficial | support@danaco-group.pl
 # Danaco AiO — start usług deweloperskich (Postgres + Redis + MinIO) przez docker compose.
 # NIE uruchamia kontenera api — backend developer odpala lokalnie (pnpm dev:api).
 set -euo pipefail

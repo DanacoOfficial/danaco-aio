@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Danaco Official | Danaco Holding Group Sp. z o.o. All rights reserved.
+// Use is subject to license terms: see the LICENSE file or https://www.danaco-group.pl
+// https://github.com/DanacoOfficial | support@danaco-group.pl
 /**
  * Minimalne rozwijanie powtórzeń (MVP). Obsługuje proste reguły iCal RRULE:
  *   FREQ=DAILY|WEEKLY[;INTERVAL=n][;COUNT=n][;UNTIL=YYYYMMDD(THHMMSSZ)]

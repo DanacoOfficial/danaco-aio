@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Danaco Official | Danaco Holding Group Sp. z o.o. All rights reserved.
+// Use is subject to license terms: see the LICENSE file or https://www.danaco-group.pl
+// https://github.com/DanacoOfficial | support@danaco-group.pl
 /**
  * Pomocniki SDK — drobne, czyste funkcje ułatwiające autorom wtyczek i hostowi
  * pracę ze zdolnościami i powierzchniami UI bez powielania logiki.

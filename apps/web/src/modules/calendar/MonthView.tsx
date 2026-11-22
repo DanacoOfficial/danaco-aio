@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Danaco Official | Danaco Holding Group Sp. z o.o. All rights reserved.
+// Use is subject to license terms: see the LICENSE file or https://www.danaco-group.pl
+// https://github.com/DanacoOfficial | support@danaco-group.pl
 /**
  * Widok miesiąca: siatka 6×7 (poniedziałek → niedziela). Każda komórka to
  * przycisk (dodanie wydarzenia w tym dniu); wydarzenia jako klikalne chipy.
