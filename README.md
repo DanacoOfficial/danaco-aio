@@ -1,3 +1,10 @@
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+  <img src=".github/assets/banner.png" alt="Danaco AiO" width="100%">
+</picture>
+</p>
+
 # Danaco AiO
 
 Platforma operacyjna Danaco — **komunikacja + praca + rozrywka + narzędzia** w jednej powłoce.
