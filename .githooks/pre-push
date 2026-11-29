@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# Danaco AiO — hook pre-push: nie pozwól wypchnąć kodu, który nie przechodzi bramki jakości.
+# Danaco AiO — hook pre-push. Wypchnięcie nie uruchamia bramki jakości:
+# budowa i testy idą przy scaleniu gałęzi wydania do main. Bramkę uruchamia się
+# ręcznie: DANACO_HOOK_FULL=1 git push … albo tools/aio/verify.sh.
 # Aktywacja (jednorazowo): git config core.hooksPath .githooks
 set -euo pipefail
+[ "${DANACO_HOOK_FULL:-0}" = 1 ] || exit 0
 REPO_ROOT="$(git rev-parse --show-toplevel)"
 exec "${REPO_ROOT}/tools/aio/verify.sh"
