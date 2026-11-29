@@ -5,6 +5,8 @@
 </picture>
 </p>
 
+> **About.** Danaco AiO: Danaco operating platform — communication, work, entertainment and tools in one shell (multi-tenant SaaS, NestJS, React, Electron). Part of [Danaco Official](https://github.com/DanacoOfficial), owned by Danaco Holding Group sp. z o.o. The documentation below is written in Polish.
+
 # Danaco AiO
 
 Platforma operacyjna Danaco — **komunikacja + praca + rozrywka + narzędzia** w jednej powłoce.
