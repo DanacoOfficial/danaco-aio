@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Danaco Official | Danaco Holding Group Sp. z o.o. All rights reserved.
+// Use is subject to license terms: see the LICENSE file or https://www.danaco-group.pl
+// https://github.com/DanacoOfficial | support@danaco-group.pl
 /**
  * Czyste helpery dat dla kalendarza. Pracujemy w czasie LOKALNYM przeglądarki
  * (siatka, etykiety), a do API wysyłamy ISO 8601 (UTC, przez Date.toISOString()).
