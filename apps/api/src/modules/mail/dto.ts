@@ -106,4 +106,4 @@ export const bulkBaseSchema = z.object({ folder: z.string(), uids: z.array(z.num
 export const bulkFlagSchema = bulkBaseSchema.extend({ flag: z.string(), value: z.boolean() })
 export const bulkMoveSchema = bulkBaseSchema.extend({ dest: z.string() })
 
-export const prefsSchema = z.record(z.any())
+export const prefsSchema = z.record(z.string(), z.any())
