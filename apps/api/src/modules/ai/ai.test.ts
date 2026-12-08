@@ -190,12 +190,12 @@ describe('McpServer — izolacja multi-tenant', () => {
     prisma.unifiedMessage.findFirst.mockResolvedValue({ id: 'm1', subject: 't' })
     await server.callTool(
       'get_message',
-      { messageId: '11111111-1111-1111-1111-111111111111' },
+      { messageId: '11111111-1111-4111-8111-111111111111' },
       { tenantId: 'T1', userId: 'U1' },
     )
     const where = prisma.unifiedMessage.findFirst.mock.calls[0][0].where
     expect(where.tenantId).toBe('T1')
-    expect(where.id).toBe('11111111-1111-1111-1111-111111111111')
+    expect(where.id).toBe('11111111-1111-4111-8111-111111111111')
   })
 
   it('niepoprawne wejście -> invalid_input (nie woła bazy)', async () => {
@@ -208,7 +208,7 @@ describe('McpServer — izolacja multi-tenant', () => {
     prisma.conversation.findFirst.mockResolvedValue({ id: 'c1' })
     const res = await server.callTool(
       'draft_reply',
-      { conversationId: '22222222-2222-2222-2222-222222222222', instruction: 'odpowiedz krótko' },
+      { conversationId: '22222222-2222-4222-8222-222222222222', instruction: 'odpowiedz krótko' },
       { tenantId: 'T1', userId: 'U1' },
     )
     expect(res.ok).toBe(true)
