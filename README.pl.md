@@ -1,48 +1,60 @@
+<p align="right"><a href="README.md">English</a> · <b>Polski</b></p>
+
+<img src="gallery/showcase/hero.pl.webp" alt="Rozmowy, terminy i zadania. Razem. Trzy panele Danaco AiO: wiadomości, zadania i kalendarz" width="100%">
+
 <p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner.png" alt="Danaco AiO" width="100%">
-</picture>
+  <a href="docs/features.pl.md"><b>Funkcje</b></a> ·
+  <a href="docs/security.pl.md"><b>Bezpieczeństwo</b></a> ·
+  <a href="https://github.com/DanacoOfficial/danaco-aio/discussions"><b>Dyskusje</b></a>
 </p>
 
 # Danaco AiO
 
-Platforma operacyjna łącząca komunikację, pracę, rozrywkę i narzędzia w jednej powłoce.
+Danaco AiO to powstające miejsce pracy dla firm. Łączy w jednym oknie pocztę, komunikatory, kalendarz, kontakty i zadania.
 
-[English](README.md)
+## Jedna skrzynka na wszystkie rozmowy
 
-## Dla kogo
+<img src="gallery/motion/inbox.webp" alt="Odpowiedź w rozmowie z WhatsAppa, a potem w rozmowie z Messengera w tym samym oknie" width="100%">
 
-Firmy i zespoły, które chcą jednej przestrzeni pracy zamiast osobnych narzędzi, w modelu usługi dla wielu organizacji.
+WhatsApp, Messenger i e-mail mają wspólną listę. Odpowiadasz z tego samego miejsca.
 
-## Najważniejsze funkcje
+## Terminy i zadania obok siebie
 
-- Komunikacja: poczta i kanały
-- Moduły pracy i narzędzi ze wsparciem AI i tłumaczeniami
-- Powłoka webowa i desktopowa z lokalnym agentem urządzeń
-- Host wtyczek z SDK i modelem uprawnień
-- Logowanie kluczem dostępu (WebAuthn) i sesją, izolacja organizacji
+<img src="gallery/showcase/work.webp" alt="Miesięczny widok kalendarza i tablica zadań z trzema kolumnami" width="100%">
 
-## Stan
+## Jasny albo ciemny
 
-W budowie (wersja 0.1).
+<img src="gallery/showcase/themes.webp" alt="Wspólna skrzynka w jasnym i ciemnym motywie" width="100%">
 
-## Dokumentacja
+## Co obejmuje
 
-- [Opis produktu](docs/product.pl.md)
-- [Przegląd architektury](docs/architecture.pl.md)
+| | |
+|---|---|
+| **Poczta** | Wiele kont IMAP, foldery, wyszukiwanie, wersje robocze i załączniki. |
+| **Wiadomości** | WhatsApp, Messenger i e-mail na jednej liście. |
+| **Kalendarz** | Miesiąc, tydzień i lista, także wydarzenia powtarzane. |
+| **Kontakty** | Firma, rola, etykiety, import i eksport vCard. |
+| **Zadania** | Tablica albo lista, z priorytetami i terminami. |
+| **Powiadomienia** | Jeden dzwonek dla całej platformy, odświeżany na żywo. |
 
-## Dostępność
+[Wszystkie funkcje i ich stan](docs/features.pl.md)
 
-Usługa prowadzona przez Danaco Holding Group. Kod źródłowy i dane nie są publikowane.
-Strona: https://www.danaco-group.pl
+## Warto wiedzieć
+
+- Wersja 0.1 powstaje i nie jest jeszcze otwarta dla klientów. W menu wszystkie moduły poza pocztą mają nadal znacznik „wkrótce”.
+- Ekrany pochodzą z wersji rozwojowej. Interfejs jest po polsku.
+- Osoby, firmy i wiadomości na grafikach są zmyślone.
 
 ## Kontakt
 
-Pytania, prezentacje, licencje i zakup projektu: support@danaco-group.pl.
-Publiczne pytania i pomysły: [Dyskusje](https://github.com/DanacoOfficial/danaco-aio/discussions).
-Bezpieczeństwo: [SECURITY.md](SECURITY.md).
+| | |
+|---|---|
+| **Produkt i współpraca** | support@danaco-group.pl |
+| **Pytania i pomysły** | [Dyskusje](https://github.com/DanacoOfficial/danaco-aio/discussions) |
+| **Zgłoszenia bezpieczeństwa** | [Polityka bezpieczeństwa](SECURITY.md) |
 
 ## Licencja
 
-Copyright (c) 2026 Danaco Holding Group Sp. z o.o. Wszelkie prawa zastrzeżone. Zob. [LICENSE](LICENSE).
+Wszelkie prawa zastrzeżone, Danaco Holding Group Sp. z o.o. Kod źródłowy jest prywatny. Warunki zawiera plik [`LICENSE`](LICENSE).
+
+WhatsApp i Messenger są znakami towarowymi Meta Platforms, Inc. Danaco AiO nie jest powiązane z firmą Meta.
